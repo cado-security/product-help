@@ -242,6 +242,36 @@ Each permission listed is essential for enabling Cado to provision the necessary
       ],
       "Resource": [
         "arn:aws:logs:*:*:log-group:/var/logs/cado",
+        "arn:aws:logs:*:*:log-group:/var/logs/cado:*"
+      ]
+    },
+    {
+      "Sid": "S3CloudFormation",
+      "Effect": "Allow",
+      "Action": [
+        "s3:CreateBucket",
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::cf-templates-*",
+        "arn:aws:s3:::cf-templates-*/*"
+      ]
+    },
+    {
+      "Sid": "S3PlatformConfigurationPermissions",
+      "Effect": "Allow",
+      "Action": [
+        "s3:CreateBucket",
+        "s3:PutBucketAcl",
+        "s3:PutBucketPublicAccessBlock",
+        "s3:PutEncryptionConfiguration",
+        "s3:PutLifecycleConfiguration"
+      ],
+      "Resource": "arn:aws:s3:::*"
+    }
+  ]
+}
 ```
 </details>
 
